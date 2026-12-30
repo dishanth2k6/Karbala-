@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 10000;
 
 // Ensure data directories exist
 const DATA_DIR = path.join(__dirname, 'data');
@@ -261,6 +261,6 @@ app.get('/api/admin/export-csv', requireAuth, (req, res) => {
     res.send(csv);
 });
 
-app.listen(PORT, () => {
+app.listen(PORT,'0.0.0.0', () => {
     console.log(`Karbala Football Academy server running on port ${PORT}`);
 });
