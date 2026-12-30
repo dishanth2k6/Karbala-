@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo & Video Gallery | Karbala Football Academy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/custom.css">
+</head>
+<body class="bg-[#F5F5F5] text-gray-900">
+    <div id="site-header"></div>
+
+    <header class="bg-[#171717] text-white py-16 text-center">
+        <h1 class="text-4xl font-extrabold mb-2">Photo & Video Gallery</h1>
+    </header>
+
+    <main class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Category Filters -->
+        <div class="mb-8 flex flex-wrap justify-center gap-2">
+            <button class="filter-btn px-4 py-2 bg-[#C8102E] text-white rounded-full text-sm font-semibold" data-category="all">All</button>
+            <button class="filter-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-full text-sm hover:bg-gray-300" data-category="Grassroots Training">Grassroots</button>
+            <button class="filter-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-full text-sm hover:bg-gray-300" data-category="Youth Development">Youth Development</button>
+            <button class="filter-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-full text-sm hover:bg-gray-300" data-category="Tactical Training">Tactical</button>
+            <button class="filter-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-full text-sm hover:bg-gray-300" data-category="Match Moments">Match Moments</button>
+            <button class="filter-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-full text-sm hover:bg-gray-300" data-category="Coaches and Players">Coaches & Players</button>
+            <button class="filter-btn px-4 py-2 bg-gray-200 text-gray-700 rounded-full text-sm hover:bg-gray-300" data-category="Special Events">Special Events</button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated dynamically -->
+        </div>
+
+        <!-- Admin upload link -->
+        <div class="mt-12 text-center">
+            <a href="admin.html" class="text-sm font-semibold text-[#C8102E] hover:underline">Admin: Manage Gallery</a>
+        </div>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 bg-black/90 flex items-center justify-center z-50 hidden">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white text-4xl hover:text-gray-400">&times;</button>
+        <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[80vh] object-contain">
+        <div id="lightbox-caption" class="absolute bottom-6 text-center text-white w-full"></div>
+    </div>
+
+    <div id="site-footer"></div>
+    <script src="js/i18n.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        let galleryData = [];
+
+        // Load gallery from API
+        fetch('/api/public/content')
+            .then(res => res.json())
+            .then(data => {
+                galleryData = data.gallery || [];
+                renderGallery('all');
+            });
+
+        function renderGallery(category) {
+            const container = document.getElementById('gallery-grid');
+            const items = category === 'all' ? galleryData : galleryData.filter(g => g.category === category);
+            container.innerHTML = items.map(g => `
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg gallery-img" onclick="openLightbox('${g.url}', '${g.title}')">
+                    <img src="${g.url}" alt="${g.title}" class="w-full h-56 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-gray-900">${g.title}</h3>
+                        <span class="text-xs text-gray-500">${g.category}</span>
+                    </div>
+                </div>
+            `).join('') || '<p class="col-span-full text-center text-gray-500">No images in this category.</p>';
+        }
+
+        // Filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('bg-[#C8102E]', 'text-white'));
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.add('bg-gray-200', 'text-gray-700'));
+                btn.classList.remove('bg-gray-200', 'text-gray-700');
+                btn.classList.add('bg-[#C8102E]', 'text-white');
+                renderGallery(btn.dataset.category);
+            });
+        });
+
+        function openLightbox(url, title) {
+            document.getElementById('lightbox-img').src = url;
+            document.getElementById('lightbox-caption').textContent = title;
+            document.getElementById('lightbox').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+            document.getElementById('lightbox-img').src = '';
+        }
+
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target.id === 'lightbox') closeLightbox();
+        });
+    </script>
+</body>
+</html>

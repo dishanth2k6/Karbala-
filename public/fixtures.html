@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixtures & News | Karbala Football Academy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/custom.css">
+</head>
+<body class="bg-[#F5F5F5] text-gray-900">
+    <div id="site-header"></div>
+
+    <header class="bg-[#171717] text-white py-16 text-center">
+        <h1 class="text-4xl font-extrabold mb-2" data-i18n="nav_fixtures">Fixtures & News</h1>
+    </header>
+
+    <main class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <!-- Upcoming Fixtures -->
+        <section class="bg-white rounded-xl shadow-lg p-8">
+            <h2 class="text-2xl font-bold mb-6 text-[#C8102E] flex items-center">
+                <span class="w-8 h-8 bg-[#C8102E] text-white rounded-full flex items-center justify-center mr-3 text-sm font-bold">📅</span>
+                Upcoming Fixtures
+            </h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-4 py-3 font-semibold text-gray-600">Date</th>
+                            <th class="px-4 py-3 font-semibold text-gray-600">Match</th>
+                            <th class="px-4 py-3 font-semibold text-gray-600">Location</th>
+                            <th class="px-4 py-3 font-semibold text-gray-600">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fixtures-table" class="divide-y divide-gray-100">
+                        <!-- Dynamic rows loaded via JS -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-6 text-center">
+                <a href="admin.html" class="text-sm font-semibold text-[#C8102E] hover:underline">Admin: Manage Fixtures</a>
+            </div>
+        </section>
+
+        <!-- Academy News -->
+        <section class="bg-white rounded-xl shadow-lg p-8">
+            <h2 class="text-2xl font-bold mb-6 text-gray-900 flex items-center">
+                <span class="w-8 h-8 bg-gray-900 text-white rounded-full flex items-center justify-center mr-3 text-sm font-bold">📰</span>
+                Academy News
+            </h2>
+            <div id="news-list" class="space-y-6">
+                <!-- Dynamic news loaded via JS -->
+            </div>
+            <div class="mt-6 text-center">
+                <a href="admin.html" class="text-sm font-semibold text-[#C8102E] hover:underline">Admin: Manage News</a>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="js/i18n.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Load fixtures and news from API
+        fetch('/api/public/content')
+            .then(res => res.json())
+            .then(data => {
+                // Fixtures
+                const tbody = document.getElementById('fixtures-table');
+                if (data.fixtures && data.fixtures.length) {
+                    tbody.innerHTML = data.fixtures.map(f => `
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-4 py-3 font-medium">${f.date}</td>
+                            <td class="px-4 py-3">${f.title}</td>
+                            <td class="px-4 py-3">${f.location}</td>
+                            <td class="px-4 py-3"><span class="px-3 py-1 text-xs font-semibold rounded-full ${f.status === 'Upcoming' ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800'}">${f.status}</span></td>
+                        </tr>
+                    `).join('');
+                }
+
+                // News
+                const newsContainer = document.getElementById('news-list');
+                if (data.news && data.news.length) {
+                    newsContainer.innerHTML = data.news.map(n => `
+                        <article class="p-6 bg-gray-50 rounded-lg border-l-4 border-gray-900">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="font-bold text-gray-900">${n.title}</h3>
+                                <span class="text-xs text-gray-500">${n.date}</span>
+                            </div>
+                            <p class="text-gray-700">${n.content}</p>
+                        </article>
+                    `).join('');
+                }
+            })
+            .catch(e => console.log('Could not load fixtures/news', e));
+    </script>
+</body>
+</html>

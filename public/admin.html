@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Karbala Football Academy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/custom.css">
+</head>
+<body class="bg-gray-100 text-gray-900">
+    <div id="site-header"></div>
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="min-h-screen flex items-center justify-center bg-gray-100 p-4">
+        <div class="bg-white rounded-xl shadow-lg p-8 w-full max-w-md">
+            <div class="text-center mb-8">
+                <img src="/uploads/logo.jpg" alt="Karbala Logo" class="w-16 h-16 object-contain mx-auto mb-4">
+                <h2 class="text-2xl font-bold text-gray-900">Admin Dashboard</h2>
+                <p class="text-gray-500 mt-1">Karbala Football Academy</p>
+            </div>
+            <form id="loginForm" class="space-y-5">
+                <div>
+                    <label class="block font-semibold mb-2">Username</label>
+                    <input type="text" name="username" required class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C8102E]">
+                </div>
+                <div>
+                    <label class="block font-semibold mb-2">Password</label>
+                    <input type="password" name="password" required class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C8102E]">
+                </div>
+                <button type="submit" class="w-full btn-red font-bold py-3 rounded-lg shadow-lg">Login</button>
+            </form>
+            <p id="loginError" class="hidden mt-4 text-center text-red-600 text-sm">Invalid username or password</p>
+            <p class="mt-4 text-center text-xs text-gray-500">Default: admin / karbala2026</p>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboardScreen" class="hidden">
+        <div class="bg-white shadow-sm border-b">
+            <div class="max-w-full mx-auto px-4 py-4 flex justify-between items-center">
+                <h1 class="text-xl font-bold text-gray-900">Admin Dashboard</h1>
+                <button onclick="logout()" class="bg-gray-900 text-white px-4 py-2 rounded hover:bg-[#C8102E] transition text-sm">Logout</button>
+            </div>
+        </div>
+
+        <div class="max-w-full mx-auto p-6">
+            <!-- Tab Navigation -->
+            <div class="flex flex-wrap gap-2 mb-6 border-b border-gray-200" id="tabNav">
+                <button onclick="showTab('registrations')" class="tab-btn px-4 py-2 border-b-2 border-[#C8102E] text-[#C8102E] font-semibold text-sm">Registrations</button>
+                <button onclick="showTab('enquiries')" class="tab-btn px-4 py-2 border-b-2 border-transparent text-gray-500 font-semibold text-sm hover:text-gray-900">Enquiries</button>
+                <button onclick="showTab('fixtures')" class="tab-btn px-4 py-2 border-b-2 border-transparent text-gray-500 font-semibold text-sm hover:text-gray-900">Fixtures</button>
+                <button onclick="showTab('news')" class="tab-btn px-4 py-2 border-b-2 border-transparent text-gray-500 font-semibold text-sm hover:text-gray-900">News</button>
+                <button onclick="showTab('gallery')" class="tab-btn px-4 py-2 border-b-2 border-transparent text-gray-500 font-semibold text-sm hover:text-gray-900">Gallery</button>
+            </div>
+
+            <!-- Registrations Tab -->
+            <div id="tab-registrations" class="tab-content">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold">Registrations & Trials</h2>
+                    <a href="/api/admin/export-csv" class="btn-red text-sm font-bold px-4 py-2 rounded">Export CSV</a>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-4 py-3 text-left font-semibold">Ref No</th>
+                                <th class="px-4 py-3 text-left font-semibold">Player</th>
+                                <th class="px-4 py-3 text-left font-semibold">Age</th>
+                                <th class="px-4 py-3 text-left font-semibold">Centre</th>
+                                <th class="px-4 py-3 text-left font-semibold">Programme</th>
+                                <th class="px-4 py-3 text-left font-semibold">Parent</th>
+                                <th class="px-4 py-3 text-left font-semibold">Status</th>
+                                <th class="px-4 py-3 text-left font-semibold">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="regTable" class="divide-y divide-gray-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Enquiries Tab -->
+            <div id="tab-enquiries" class="tab-content hidden">
+                <h2 class="text-xl font-bold mb-4">Parent Enquiries</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-4 py-3 text-left font-semibold">Name</th>
+                                <th class="px-4 py-3 text-left font-semibold">Phone</th>
+                                <th class="px-4 py-3 text-left font-semibold">Email</th>
+                                <th class="px-4 py-3 text-left font-semibold">Message</th>
+                                <th class="px-4 py-3 text-left font-semibold">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="enqTable" class="divide-y divide-gray-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Fixtures Tab -->
+            <div id="tab-fixtures" class="tab-content hidden">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold">Upcoming Fixtures</h2>
+                    <button onclick="openFixtureModal()" class="btn-red text-sm font-bold px-4 py-2 rounded">Add Fixture</button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-4 py-3 text-left font-semibold">Date</th>
+                                <th class="px-4 py-3 text-left font-semibold">Match</th>
+                                <th class="px-4 py-3 text-left font-semibold">Location</th>
+                                <th class="px-4 py-3 text-left font-semibold">Status</th>
+                                <th class="px-4 py-3 text-left font-semibold">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fixTable" class="divide-y divide-gray-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- News Tab -->
+            <div id="tab-news" class="tab-content hidden">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold">Academy News</h2>
+                    <button onclick="openNewsModal()" class="btn-red text-sm font-bold px-4 py-2 rounded">Add News</button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-4 py-3 text-left font-semibold">Date</th>
+                                <th class="px-4 py-3 text-left font-semibold">Title</th>
+                                <th class="px-4 py-3 text-left font-semibold">Content</th>
+                                <th class="px-4 py-3 text-left font-semibold">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="newsTable" class="divide-y divide-gray-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Gallery Tab -->
+            <div id="tab-gallery" class="tab-content hidden">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold">Photo Gallery</h2>
+                    <button onclick="openGalleryModal()" class="btn-red text-sm font-bold px-4 py-2 rounded">Add Image</button>
+                </div>
+                <div id="adminGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="fixtureModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden p-4">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md">
+            <h3 class="text-xl font-bold mb-4">Add Fixture</h3>
+            <form id="fixtureForm" class="space-y-4">
+                <input type="hidden" name="id" id="fixId">
+                <div><label class="block font-semibold mb-1">Match Title</label><input type="text" name="title" required class="w-full px-4 py-2 border rounded"></div>
+                <div><label class="block font-semibold mb-1">Date</label><input type="date" name="date" required class="w-full px-4 py-2 border rounded"></div>
+                <div><label class="block font-semibold mb-1">Location</label><input type="text" name="location" required class="w-full px-4 py-2 border rounded"></div>
+                <div><label class="block font-semibold mb-1">Status</label><select name="status" class="w-full px-4 py-2 border rounded"><option value="Upcoming">Upcoming</option><option value="Completed">Completed</option></select></div>
+                <div class="flex justify-end space-x-2 pt-4">
+                    <button type="button" onclick="closeModal('fixtureModal')" class="px-4 py-2 border rounded">Cancel</button>
+                    <button type="submit" class="btn-red px-4 py-2 rounded">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="newsModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden p-4">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md">
+            <h3 class="text-xl font-bold mb-4">Add News</h3>
+            <form id="newsForm" class="space-y-4">
+                <input type="hidden" name="id" id="newsId">
+                <div><label class="block font-semibold mb-1">Title</label><input type="text" name="title" required class="w-full px-4 py-2 border rounded"></div>
+                <div><label class="block font-semibold mb-1">Content</label><textarea name="content" rows="3" required class="w-full px-4 py-2 border rounded"></textarea></div>
+                <div class="flex justify-end space-x-2 pt-4">
+                    <button type="button" onclick="closeModal('newsModal')" class="px-4 py-2 border rounded">Cancel</button>
+                    <button type="submit" class="btn-red px-4 py-2 rounded">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="galleryModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden p-4">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md">
+            <h3 class="text-xl font-bold mb-4">Add Gallery Image</h3>
+            <form id="galleryForm" class="space-y-4" enctype="multipart/form-data">
+                <input type="hidden" name="id" id="galleryId">
+                <div><label class="block font-semibold mb-1">Title</label><input type="text" name="title" required class="w-full px-4 py-2 border rounded"></div>
+                <div><label class="block font-semibold mb-1">Category</label><select name="category" required class="w-full px-4 py-2 border rounded"><option value="Grassroots Training">Grassroots Training</option><option value="Youth Development">Youth Development</option><option value="Tactical Training">Tactical Training</option><option value="Match Moments">Match Moments</option><option value="Coaches and Players">Coaches and Players</option><option value="Special Events">Special Events</option></select></div>
+                <div><label class="block font-semibold mb-1">Image File</label><input type="file" name="image" accept="image/*" class="w-full px-4 py-2 border rounded"></div>
+                <div class="flex justify-end space-x-2 pt-4">
+                    <button type="button" onclick="closeModal('galleryModal')" class="px-4 py-2 border rounded">Cancel</button>
+                    <button type="submit" class="btn-red px-4 py-2 rounded">Upload</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="site-footer"></div>
+    <script src="js/i18n.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Check auth status
+        let isAuthenticated = false;
+
+        async function checkAuth() {
+            const res = await fetch('/api/admin/check');
+            const data = await res.json();
+            isAuthenticated = data.isAuthenticated;
+            if (isAuthenticated) showDashboard();
+            else showLogin();
+        }
+
+        function showLogin() {
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('dashboardScreen').classList.add('hidden');
+        }
+
+        function showDashboard() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('dashboardScreen').classList.remove('hidden');
+            loadAllData();
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const res = await fetch('/api/admin/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(Object.fromEntries(formData))
+            });
+            const data = await res.json();
+            if (data.success) {
+                showDashboard();
+            } else {
+                document.getElementById('loginError').classList.remove('hidden');
+            }
+        });
+
+        async function logout() {
+            await fetch('/api/admin/logout', { method: 'POST' });
+            showLogin();
+        }
+
+        function showTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('border-[#C8102E]', 'text-[#C8102E]');
+                b.classList.add('border-transparent', 'text-gray-500');
+            });
+            document.getElementById('tab-' + tab).classList.remove('hidden');
+            event.target.classList.remove('border-transparent', 'text-gray-500');
+            event.target.classList.add('border-[#C8102E]', 'text-[#C8102E]');
+        }
+
+        async function loadAllData() {
+            const res = await fetch('/api/admin/data');
+            if (!res.ok) { showLogin(); return; }
+            const data = await res.json();
+            renderRegistrations(data.registrations);
+            renderEnquiries(data.enquiries);
+            renderFixtures(data.fixtures);
+            renderNews(data.news);
+            renderAdminGallery(data.gallery);
+        }
+
+        function renderRegistrations(regs) {
+            const tbody = document.getElementById('regTable');
+            tbody.innerHTML = regs.map(r => `
+                <tr class="hover:bg-gray-50">
+                    <td class="px-4 py-3 font-mono text-sm">${r.refNo}</td>
+                    <td class="px-4 py-3">${r.playerName}</td>
+                    <td class="px-4 py-3">${r.ageGroup}</td>
+                    <td class="px-4 py-3">${r.centre}</td>
+                    <td class="px-4 py-3">${r.programme}</td>
+                    <td class="px-4 py-3">${r.parentName} (${r.mobile})</td>
+                    <td class="px-4 py-3">
+                        <select onchange="updateRegStatus('${r.id}', this.value)" class="px-2 py-1 border rounded text-sm">
+                            <option value="Pending" ${r.status==='Pending'?'selected':''}>Pending</option>
+                            <option value="Confirmed" ${r.status==='Confirmed'?'selected':''}>Confirmed</option>
+                            <option value="Waitlisted" ${r.status==='Waitlisted'?'selected':''}>Waitlisted</option>
+                        </select>
+                    </td>
+                    <td class="px-4 py-3 text-xs text-gray-500">${new Date(r.createdAt).toLocaleDateString()}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderEnquiries(enqs) {
+            document.getElementById('enqTable').innerHTML = enqs.map(e => `
+                <tr class="hover:bg-gray-50">
+                    <td class="px-4 py-3">${e.name}</td>
+                    <td class="px-4 py-3">${e.phone}</td>
+                    <td class="px-4 py-3">${e.email}</td>
+                    <td class="px-4 py-3 max-w-xs truncate">${e.message}</td>
+                    <td class="px-4 py-3 text-xs text-gray-500">${new Date(e.createdAt).toLocaleDateString()}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderFixtures(fixtures) {
+            document.getElementById('fixTable').innerHTML = fixtures.map(f => `
+                <tr class="hover:bg-gray-50">
+                    <td class="px-4 py-3">${f.date}</td>
+                    <td class="px-4 py-3">${f.title}</td>
+                    <td class="px-4 py-3">${f.location}</td>
+                    <td class="px-4 py-3"><span class="px-2 py-1 text-xs rounded-full ${f.status==='Upcoming'?'bg-yellow-100 text-yellow-800':'bg-green-100 text-green-800'}">${f.status}</span></td>
+                    <td class="px-4 py-3">
+                        <button onclick="deleteFixture(${f.id})" class="text-red-600 hover:underline text-sm">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderNews(news) {
+            document.getElementById('newsTable').innerHTML = news.map(n => `
+                <tr class="hover:bg-gray-50">
+                    <td class="px-4 py-3">${n.date}</td>
+                    <td class="px-4 py-3 font-medium">${n.title}</td>
+                    <td class="px-4 py-3 max-w-xs truncate">${n.content}</td>
+                    <td class="px-4 py-3">
+                        <button onclick="deleteNews(${n.id})" class="text-red-600 hover:underline text-sm">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderAdminGallery(gallery) {
+            document.getElementById('adminGalleryGrid').innerHTML = gallery.map(g => `
+                <div class="bg-white rounded-lg overflow-hidden shadow border">
+                    <img src="${g.url}" alt="${g.title}" class="w-full h-32 object-cover">
+                    <div class="p-3">
+                        <p class="font-semibold text-sm">${g.title}</p>
+                        <p class="text-xs text-gray-500">${g.category}</p>
+                        <button onclick="deleteGallery(${g.id})" class="text-red-600 text-sm hover:underline mt-1 inline-block">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function updateRegStatus(id, status) {
+            await fetch('/api/admin/registrations/' + id, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status })
+            });
+        }
+
+        // Modal handlers
+        function openFixtureModal() { document.getElementById('fixtureModal').classList.remove('hidden'); document.getElementById('fixtureForm').reset(); document.getElementById('fixId').value = ''; }
+        function openNewsModal() { document.getElementById('newsModal').classList.remove('hidden'); document.getElementById('newsForm').reset(); document.getElementById('newsId').value = ''; }
+        function openGalleryModal() { document.getElementById('galleryModal').classList.remove('hidden'); document.getElementById('galleryForm').reset(); document.getElementById('galleryId').value = ''; }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+        document.getElementById('fixtureForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            await fetch('/api/admin/fixtures', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(fd)) });
+            closeModal('fixtureModal'); loadAllData();
+        });
+
+        document.getElementById('newsForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            await fetch('/api/admin/news', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(fd)) });
+            closeModal('newsModal'); loadAllData();
+        });
+
+        document.getElementById('galleryForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            await fetch('/api/admin/gallery', { method: 'POST', body: fd });
+            closeModal('galleryModal'); loadAllData();
+        });
+
+        async function deleteFixture(id) { if (confirm('Delete this fixture?')) { await fetch('/api/admin/fixtures/' + id, { method: 'DELETE' }); loadAllData(); } }
+        async function deleteNews(id) { if (confirm('Delete this news item?')) { await fetch('/api/admin/news/' + id, { method: 'DELETE' }); loadAllData(); } }
+        async function deleteGallery(id) { if (confirm('Delete this image?')) { await fetch('/api/admin/gallery/' + id, { method: 'DELETE' }); loadAllData(); } }
+
+        checkAuth();
+    </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+:root {
+    --kfa-red: #C8102E;
+    --kfa-dark: #171717;
+    --kfa-light: #F5F5F5;
+}
+
+* {
+    font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+}
+
+.hero-gradient {
+    background: linear-gradient(135deg, rgba(200,16,46,0.92) 0%, rgba(23,23,23,0.85) 100%);
+}
+
+.section-title {
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    width: 60px;
+    height: 4px;
+    background: var(--kfa-red);
+}
+
+.card-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(200,16,46,0.15);
+}
+
+.btn-red {
+    background: var(--kfa-red);
+    color: white;
+    transition: background 0.2s ease;
+}
+
+.btn-red:hover {
+    background: #a50d26;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.field-error {
+    border-color: #dc2626 !important;
+}
+
+.gallery-img {
+    transition: transform 0.4s ease;
+    cursor: pointer;
+}
+
+.gallery-img:hover {
+    transform: scale(1.05);
+}
+
+.table-responsive {
+    overflow-x: auto;
+}

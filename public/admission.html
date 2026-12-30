@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Admission & Trial Registration | Karbala Football Academy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/custom.css">
+</head>
+<body class="bg-[#F5F5F5] text-gray-900">
+    <div id="site-header"></div>
+
+    <header class="bg-[#171717] text-white py-16 text-center">
+        <h1 class="text-4xl font-extrabold mb-2" data-i18n="admission_title">Online Admission & Trial Registration</h1>
+    </header>
+
+    <main class="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-xl shadow-lg p-8 sm:p-12">
+            <form id="regForm" enctype="multipart/form-data" class="space-y-8">
+                <!-- Player Info -->
+                <fieldset class="border-t-4 border-[#C8102E] pt-6">
+                    <legend class="text-xl font-bold text-[#C8102E] mb-4" data-i18n="form_player">Player Information</legend>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block font-semibold mb-2" data-i18n="form_player_name">Player Full Name</label>
+                            <input type="text" name="playerName" required class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C8102E]">
+                        </div>
+                        <div>
+                            <label class="block font-semibold mb-2" data-i18n="form_dob">Date of Birth</label>
+                            <input type="date" name="dob" required class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C8102E]">
+                        </div>
+                        <div>
+                            <label class="block font-semibold mb-2" data-i18n="form_age_group">Age Group</label>
+                            <select name="ageGroup" required class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C8102E]">
+                                <option value="">Select</option>
+                                <option value="U6-U12">U6–U12 (Foundation)</option>
+                                <option value="U13-U16">U13–U16 (Intermediate)</option>
+                                <option value="U17-U18">U17–U18 (Advanced)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-semibold mb-2" data-i18n="form_gender">Gender</label>
+                            <select name="gender" required class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C8102E]">
+                                <option value="">Select</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block font-semibold mb-2" data-i18n="form_school">School Name</label>
+                            <input type="text" name="schoolName" class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C8102E]">
+                        </div>
+                        <div>
+                            <label class="block font-semibold mb-2" data-i18n="form_experience">Previous Football Experience</label>
+                            <select name="experience" class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C8102E]">
+                                <option value="None">None</option>
+                                <option value="Beginner">Beginner</option>
+                                <option value="Intermediate">Intermediate</option>
+                                <option value="Advanced">Advanced</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-semibold mb-2" data-i18n="form_position">Preferred Playing Position</label>
+                            <select name="position" class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C8102E]">
+                                <option value="">Select</option>
+                                <option value="Goalkeeper">Goalkeeper</option>
+                                <option value="Defender">Defender</option>
+                                <option value="Midfielder">Midfielder</option>
+                                <option value="Forward">Forward</option>
+                            </select>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Parent Info -->
+                <fieldset class="border-t-4 border-[#171717] pt-6">
+                    <legend class="text-xl font-bold text-gray-900 mb-4" data-i18n="form_parent">Parent / Guardian Information</legend>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block font-semibold mb-2" data-i18n="form_parent_name">Parent / Guardian Name</label>
+                            <input type="text" name="parentName" required class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C8102E]">
+                        </div>
+                        <div>
+                            <label class="block font-semibold mb-2" data-i18n="form_mobile">Mobile Number</label>
+                            <input type="tel" name="mobile" required class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C8102E]">
+                        </div>
+                        <div>
+                            <label class="block font-semibold mb-2" data-i18n="form_whatsapp">WhatsApp Number</label>
+                            <input type="tel" name="whatsapp" required class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C8102E]">
+                        </div>
+                        <div>
+                            <label class="block font-semibold mb-2" data-i18n="form_email">Email Address</label>
+                            <input type="email" name="email" required class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C8102E]">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Training Info -->
+                <fieldset class="border-t-4 border-[#C8102E] pt-6">
+                    <legend class="text-xl font-bold text-[#C8102E] mb-4" data-i18n="form_training">Training Information</legend>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <div>
+                            <label class="block font-semibold mb-2" data-i18n="form_centre">Preferred Training Centre</label>
+                            <select name="centre" required class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C8102E]">
+                                <option value="">Select</option>
+                                <option value="Sodepur">Sodepur</option>
+                                <option value="Kalyani">Kalyani</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-semibold mb-2" data-i18n="form_programme">Preferred Programme</label>
+                            <select name="programme" required class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C8102E]">
+                                <option value="">Select</option>
+                                <option value="Foundation">Foundation (U6–U12)</option>
+                                <option value="Intermediate">Intermediate (U13–U16)</option>
+                                <option value="Advanced">Advanced (U17–U18)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-semibold mb-2" data-i18n="form_enquiry_type">Admission or Trial Enquiry</label>
+                            <select name="enquiryType" required class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C8102E]">
+                                <option value="Admission">Admission</option>
+                                <option value="Trial">Free Trial</option>
+                            </select>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Uploads -->
+                <fieldset class="border-t-4 border-[#171717] pt-6">
+                    <legend class="text-xl font-bold text-gray-900 mb-4">Documents</legend>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block font-semibold mb-2" data-i18n="form_photo">Upload Player Photograph</label>
+                            <input type="file" name="photo" accept="image/*" required class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C8102E]">
+                        </div>
+                        <div>
+                            <label class="block font-semibold mb-2" data-i18n="form_birth_cert">Upload Birth Certificate (optional)</label>
+                            <input type="file" name="birthCert" accept="image/*,.pdf" class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C8102E]">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Consent -->
+                <div class="flex items-start space-x-3 p-4 bg-gray-50 rounded-lg">
+                    <input type="checkbox" name="consent" id="consent" required class="mt-1 w-5 h-5 text-[#C8102E] border-gray-300 rounded focus:ring-[#C8102E]">
+                    <label for="consent" class="text-sm text-gray-700" data-i18n="form_consent">I give my consent for my child to participate in Karbala Football Academy training activities.</label>
+                </div>
+
+                <div class="text-center pt-4">
+                    <button type="submit" id="submitBtn" class="w-full sm:w-auto btn-red font-bold px-10 py-4 rounded-lg shadow-xl text-lg tracking-wide">
+                        <span data-i18n="btn_submit_reg">Submit Registration</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="successModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+            <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-2" data-i18n="reg_success">Registration Submitted Successfully!</h3>
+                <p class="text-gray-600 mb-4" data-i18n="reg_success_note">Please save your reference number. Our team will contact you shortly.</p>
+                <p class="text-sm text-gray-500 mb-6">Reference: <span id="refNo" class="font-bold text-[#C8102E]"></span></p>
+                <button onclick="document.getElementById('successModal').classList.add('hidden'); document.getElementById('regForm').reset();" class="btn-red font-bold px-6 py-3 rounded-lg">Close</button>
+            </div>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="js/i18n.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.getElementById('regForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const original = btn.innerHTML;
+            btn.innerHTML = 'Submitting...';
+            btn.disabled = true;
+
+            const formData = new FormData(e.target);
+            try {
+                const res = await fetch('/api/register', { method: 'POST', body: formData });
+                const data = await res.json();
+                if (data.success) {
+                    document.getElementById('refNo').textContent = data.refNo;
+                    document.getElementById('successModal').classList.remove('hidden');
+                } else {
+                    alert(data.error || 'Registration failed');
+                }
+            } catch (err) {
+                alert('Network error. Please try again.');
+            } finally {
+                btn.innerHTML = original;
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
